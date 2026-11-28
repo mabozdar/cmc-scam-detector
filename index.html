@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam Coin Detector | Check any crypto for scam risk with live CoinMarketCap data</title>
+<meta name="description" content="Type a coin name. Get a Low / Medium / High scam-risk verdict with plain-English reasons, powered by live CoinMarketCap API data. A project by Crypto Man MAB.">
+<meta property="og:title" content="Scam Coin Detector">
+<meta property="og:description" content="Is this coin a scam? Get an instant risk verdict from live CoinMarketCap data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 8 14v16c0 15 10 26 24 30 14-4 24-15 24-30V14z' fill='%2300e5a8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><path d="M32 4 8 14v16c0 15 10 26 24 30 14-4 24-15 24-30V14z" fill="url(#g)"/><path d="m22 32 7 7 14-15" fill="none" stroke="#06131a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5a8"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs></svg>
+      <span>Scam Coin Detector</span>
+    </a>
+    <a class="by" href="https://x.com/MabMan338" target="_blank" rel="noopener">A project by <b>Crypto Man MAB</b></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Is this coin a <span class="grad">scam</span>?</h1>
+    <p class="sub">Type any coin name or symbol. The agent reads live CoinMarketCap data and gives you a risk verdict in plain English.</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="Try PEPE, SOL, or paste a coin name..." autocomplete="off" spellcheck="false" aria-label="Coin name or symbol">
+      <ul id="sugg" class="sugg" hidden></ul>
+    </div>
+    <div class="chips" id="quick"></div>
+  </section>
+
+  <section id="market" class="market"></section>
+  <section id="result" aria-live="polite"></section>
+
+  <section class="panel">
+    <div class="ph">
+      <h2>🚨 Riskiest coins right now</h2>
+      <div class="seg" id="mcfilter" role="group" aria-label="Minimum market cap">
+        <button data-min="0">Any size</button><button data-min="100000" class="on">$100K+</button><button data-min="1000000">$1M+</button><button data-min="10000000">$10M+</button>
+      </div>
+    </div>
+    <p class="muted" id="riskyNote"></p>
+    <ol id="risky" class="list"></ol>
+  </section>
+
+  <section class="panel">
+    <h2>🧠 How the verdict works</h2>
+    <p class="muted">The agent adds up risk signals from the CoinMarketCap API (score 0-100). Under 25 is <b class="g">Low</b>, 25-49 is <b class="a">Medium</b>, 50+ is <b class="r">High</b>.</p>
+    <ul class="how">
+      <li><b>Size</b> Tiny or unverified market cap</li>
+      <li><b>Liquidity</b> Very low 24h volume</li>
+      <li><b>Wash-trading hint</b> Volume far above market cap</li>
+      <li><b>Pumps and dumps</b> Extreme 24h and 7d moves</li>
+      <li><b>Age</b> Very new listing</li>
+      <li><b>Spread</b> Few market pairs</li>
+      <li><b>Rank</b> Low or missing CMC rank</li>
+      <li><b>Transparency</b> No website, X, whitepaper or code, or a CMC notice</li>
+      <li><b>Supply</b> Fully diluted value far above market cap</li>
+      <li><b>Trust signals</b> Top rank, long history and wide trading lower the score</li>
+    </ul>
+  </section>
+
+  <section class="panel agent">
+    <h2>🤖 Use it as an AI agent tool (MCP)</h2>
+    <p class="muted">The repo includes an MCP server, so Claude, Cursor or any MCP agent can call <code>check_coin_risk("PEPE")</code> with live CMC data. No pip install needed.</p>
+    <pre><code>{
+  "mcpServers": {
+    "scam-coin-detector": {
+      "command": "python3",
+      "args": ["/path/to/cmc-scam-detector/mcp/server.py"],
+      "env": { "CMC_API_KEY": "your-own-cmc-key" }
+    }
+  }
+}</code></pre>
+    <a class="btn ghost" href="https://github.com/mabozdar/cmc-scam-detector#mcp-server-for-ai-agents" target="_blank" rel="noopener">Setup guide on GitHub</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>⚠️ <b>Not financial advice.</b> This is an automated screening heuristic. A Low verdict does not mean safe, and a High verdict does not prove a scam. Always do your own research.</p>
+    <p>Data: <a href="https://coinmarketcap.com/api/" target="_blank" rel="noopener">CoinMarketCap API</a> · Built for #BuildwithCMC · <a href="https://github.com/mabozdar/cmc-scam-detector" target="_blank" rel="noopener">GitHub</a> · A project by <a href="https://x.com/MabMan338" target="_blank" rel="noopener">Crypto Man MAB</a></p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
