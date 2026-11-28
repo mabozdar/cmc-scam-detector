@@ -1,0 +1,37 @@
+name: Update CMC data
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"   # every 2 hours
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch CoinMarketCap data and score coins
+        env:
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
+        run: |
+          if [ -z "$CMC_API_KEY" ]; then echo "Missing repo secret CMC_API_KEY"; exit 1; fi
+          python scripts/fetch_data.py
+
+      - name: Commit updated data
+        run: |
+          git config user.name "scam-detector-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "chore: update data $(date -u +'%Y-%m-%d %H:%M UTC')" && git push)
