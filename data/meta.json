@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-08T18:33:02Z",
+ "updated": "2026-12-09T04:49:25Z",
  "count": 2236,
  "fear_greed": {
   "value": 4,
   "label": "Extreme fear"
  },
  "global": {
-  "total_market_cap": 1722381829463.7522,
-  "total_volume_24h": 68275294274.61,
-  "btc_dominance": 55.354050849067,
-  "active_coins": 7764
+  "total_market_cap": 1718346544885.7876,
+  "total_volume_24h": 62193272074.67,
+  "btc_dominance": 55.533798681292,
+  "active_coins": 7762
  },
  "credits_used_this_run": 13
 }
